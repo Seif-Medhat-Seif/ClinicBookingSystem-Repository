@@ -1,0 +1,22 @@
+@model IEnumerable<Doctor>
+
+@{
+    ViewData["Title"] = "Delete Doctor";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="Delete" method="post">
+    <div class="form-group mb-3">
+        <label for="DoctorId" class="form-label">Select Doctor to Delete</label>
+        <select id="DoctorId" name="id" class="form-control" required>
+            <option value="">-- Select a Doctor --</option>
+            @foreach (var doctor in Model)
+            {
+                <option value="@doctor.Id">@doctor.Name (@doctor.Specialization)</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-danger">Delete</button>
+</form>

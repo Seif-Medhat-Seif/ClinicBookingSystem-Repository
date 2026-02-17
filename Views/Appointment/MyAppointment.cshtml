@@ -1,0 +1,28 @@
+﻿@model PatientBookAppointmentViewModel
+@{
+    var occupiedSlots = Model.Doctor.Appointments?
+                        .Where(a => a.IsBook)
+                        .Select(a => a.Time)
+                        .ToList() ?? new List<string>();
+}
+
+<h3>المواعيد المحجوزة للدكتور: @Model.Doctor.Name</h3>
+
+@if (!Model.Doctor.Appointments.Any(a => a.IsBook))
+{
+    <p class="text-muted">لا توجد مواعيد محجوزة حتى الآن.</p>
+}
+else
+{
+    <div class="d-flex flex-wrap">
+        @foreach (var slot in Model.Doctor.Appointments.Where(a => a.IsBook))
+        {
+            <div class="form-check me-2 mb-2">
+                <label class="btn btn-outline-danger disabled">
+                    @slot.Time)
+                    <span class="badge bg-danger ms-1">Occupied</span>
+                </label>
+            </div>
+        }
+    </div>
+}

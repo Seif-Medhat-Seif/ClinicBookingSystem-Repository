@@ -1,0 +1,24 @@
+﻿@model List<ClinicBookingSystem.Models.Appointment>
+
+<h2>📋 مواعيد الدكتور @ViewBag.DoctorName</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>المريض</th>
+            <th>من</th>
+            <th>إلى</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var app in Model)
+    {
+        <tr>
+            <td>@app.Patient.Name</td>
+            <td>@app.Time</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a asp-action="Details" asp-route-id="@Model.First().Patient.Id" class="btn btn-secondary">⬅ رجوع</a>

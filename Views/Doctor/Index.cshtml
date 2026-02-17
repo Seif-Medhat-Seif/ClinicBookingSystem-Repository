@@ -1,0 +1,23 @@
+﻿@model List<ClinicBookingSystem.Models.Doctor>
+
+<div class="row">
+    <h1 class="text-center">OUR DOCTORS</h1>
+
+    @foreach (var doctor in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+                <img src="~/Images/@doctor.ImageUrl" class="card-img-top" alt="@doctor.Name" style="height:250px; object-fit:cover;" />
+                <div class="card-body text-center">
+                    <h5 class="card-title">@doctor.Name</h5>
+                    <p class="card-text text-muted">@doctor.Specialization</p>
+                    <p class="card-text">
+                        <i class="bi bi-geo-alt"></i> @doctor.Location
+                    </p>
+                    <p class="fw-bold text-primary">@doctor.Fee ج.م</p>
+                    <a href="/Doctor/Details/@doctor.Id" class="btn btn-outline-primary w-100">عرض التفاصيل</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

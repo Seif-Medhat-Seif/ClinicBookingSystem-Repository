@@ -1,0 +1,17 @@
+﻿@model List<Patient>
+
+@foreach (var Item in Model)
+{
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-lg border-0 h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">@Item.Id</h5>
+                <p class="card-text text-muted">@Item.Name</p>
+                <p class="card-text text-muted">@Item.Age</p>
+                <p class="card-text text-muted">@Item.Gender</p>
+                <p class="card-text">@Item.Phone</p>
+                <a href="/Item/Details/@Item.Id" class="btn btn-outline-primary w-100">عرض التفاصيل</a>
+            </div>
+        </div>
+    </div>
+}

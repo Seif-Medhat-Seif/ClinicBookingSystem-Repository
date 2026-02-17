@@ -1,0 +1,148 @@
+﻿@model PatientBookAppointmentViewModel
+
+@{
+	ViewData["Title"] = "Book Appointment";
+}
+
+<form method="post" asp-controller="Appointment" asp-action="SaveNew" asp-route-Id="@Model.Doctor.Id" class="p-4 shadow rounded bg-light">
+	<h2 class="mb-4 text-center">🚑 @ViewData["Title"]</h2> <br />
+
+	<div class="d-flex justify-content-center">
+		<div class="card row" style="max-width: 600px;">
+			<div class="d-flex flex-row align-items-center">
+				<div class="img">
+					<img src="~/Images/@Model.Doctor.ImageUrl" width="100%" class="card-img-left fixed-img" alt="Name">
+				</div>
+				<div class="card-body">
+					<h3 class="card-title">@Model.Doctor.Name</h3>
+					<p class="card-text">
+						<span class="text-muted">Specialization: </span>@Model.Doctor.Specialization
+					</p>
+					<p class="card-text">
+						<span class="text-muted">Fee: </span>@Model.Doctor.Fee
+					</p>
+					<p class="card-text">
+						<span class="text-muted">Location: </span>@Model.Doctor.Location
+					</p>
+
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="mb-3">
+		<label asp-for="Date" class="form-label"></label>
+		<input asp-for="Date" type="date" class="form-control"
+			   value="--Select Day--"
+			   min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+		<span asp-validation-for="Date" class="text-danger"></span>
+	</div>
+	<!-- Timeslot selection (hidden until date selected) -->
+	<div id="timesSection" class="mb-3" style="display:none;">
+		<label class="form-label">Available Times</label>
+
+		<div class="d-flex align-items-center">
+			<!-- Left Arrow -->
+			<button type="button" class="btn btn-outline-secondary me-3" id="scrollLeft">
+				&lt;
+			</button>
+
+			<div id="timeSlots" class="d-flex overflow-auto flex-nowrap border rounded p-2"
+				 style="scroll-behavior:smooth;overflow-x:hidden !important;">
+				@{
+					// Example times
+					
+					// Example occupied slots
+					var occupiedSlots = new List<string> { "10:30 AM", "09:30 AM", "01:00 PM" }; // from DB
+				}
+
+				@foreach (var slot in Model.Doctor.Shift)
+				{
+					bool isOccupied = Model.OccupiedSlots != null && Model.OccupiedSlots.Contains(slot);
+					
+					<input type="radio" name="Time" value="@slot" @(isOccupied ? "disabled" : "") />
+
+					<div class="form-check me-2">
+						<input type="radio"
+							   name="Time"
+							   value="@slot"
+							   id="time_@slot.Replace(":", "").Replace(" ", "")"
+							   class="btn-check"
+							   autocomplete="off"
+							   @(isOccupied ? "disabled" : "") />
+
+						<label class="btn @(isOccupied ? "btn-outline-danger disabled" : "btn-outline-success")"
+							   for="time_@slot.Replace(":", "").Replace(" ", "")">
+							@slot
+							@if (isOccupied)
+							{
+								<span class="badge bg-danger ms-1">Occupied</span>
+							}
+						</label>
+					</div>
+				}
+			</div>
+
+			<!-- Right Arrow -->
+			<button type="button" class="btn btn-outline-secondary ms-2" id="scrollRight">
+				&gt;
+			</button>
+		</div>
+	</div>
+	<div class="row mb-3">
+		<div class="col-md-6">
+			<label asp-for="PatientName" class="form-label"></label>
+			<input asp-for="PatientName" class="form-control" placeholder="Enter full name" />
+			<span asp-validation-for="PatientName" class="text-danger"></span>
+		</div>
+		<div class="col-md-6">
+			<label asp-for="Phone" class="form-label"></label>
+			<input asp-for="Phone" class="form-control" placeholder="Enter phone number" />
+			@* <span asp-validation-for="Phone" class="text-danger"></span> *@
+		</div>
+	</div>
+	<div class="row mb-3">
+		<div class="col-md-6">
+			<label asp-for="Age" class="form-label"></label>
+			<input asp-for="Age" class="form-control" placeholder="" />
+			<span asp-validation-for="Age" class="text-danger"></span>
+		</div>
+
+		<div class="col-md-6">
+			<label asp-for="Gender" class="form-label"></label>
+			<select asp-for="Gender" class="form-control">
+				<option value="">-- Select Gender --</option>
+				<option value="M">Male</option>
+				<option value="F">Female</option>
+			</select>
+			<span asp-validation-for="Gender" class="text-danger"></span>
+		</div>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Reason" class="form-label"></label>
+		<textarea asp-for="Reason" rows="3" class="form-control" placeholder="Enter reason for visit"></textarea>
+		<span asp-validation-for="Reason" class="text-danger"></span>
+	</div>
+
+	<div class="text-center">
+		<button type="submit" class="btn btn-primary px-4">Book Appointment</button>
+	</div>
+</form>
+
+@section Scripts {
+	<script>
+		// Show times only when date is selected
+		document.getElementById("Date").addEventListener("change", function () {
+			document.getElementById("timesSection").style.display = "block";
+		});
+
+		// Scroll buttons
+		const container = document.getElementById("timeSlots");
+		document.getElementById("scrollLeft").addEventListener("click", () => {
+			container.scrollBy({ left: -150, behavior: 'smooth' });
+		});
+		document.getElementById("scrollRight").addEventListener("click", () => {
+			container.scrollBy({ left: 150, behavior: 'smooth' });
+		});
+	</script>
+}

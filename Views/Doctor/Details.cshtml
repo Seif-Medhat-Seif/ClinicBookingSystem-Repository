@@ -1,0 +1,23 @@
+﻿@model Doctor
+
+<h2 class="mb-4">بيانات الدكتور</h2>
+
+<div class="row">
+    <!-- العمود بتاع بيانات الدكتور -->
+    <div class="col-md-4">
+        <div class="card shadow-lg border-0 mb-4">
+            <img src="/Images/@Model.ImageUrl" class="card-img-top" alt="@Model.Name" style="height:250px; object-fit:cover;" />
+            <div class="card-body text-center">
+                <h4 class="card-title">@Model.Name</h4>
+                <p class="text-muted">@Model.Specialization</p>
+                <p><i class="bi bi-geo-alt"></i> @Model.Location</p>
+                <a asp-controller="Doctor" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">✏️ Edit</a>
+                <a asp-controller="Appointment" asp-action="MyAppointment" asp-route-id="@Model.Id" class="btn btn-info">📋 مواعيدي</a>
+                <a asp-controller="Appointment" asp-action="NewAppointment" asp-route-id="@Model.Id" class="btn btn-info"> احجز الان</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<a class="btn btn-secondary mt-3" href="/Doctor">⬅ رجوع للقائمة</a>
